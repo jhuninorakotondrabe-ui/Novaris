@@ -1,0 +1,201 @@
+/* ===== Couleurs Novaris (même ambiance que le chat) ===== */
+:root {
+  --fond: #0b1f26;
+  --carte: rgba(16, 48, 58, .55); /* transparent : on voit les étoiles derrière */
+  --bordure: #1f5560;
+  --menthe: #5fcfae;
+  --lavande: #b8c4ff;
+  --teal: #1f8f78;
+  --violet: #6a4cc8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", sans-serif; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #14404a, var(--fond) 70%);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* ===== Fond étoilé : le canvas couvre tout l'écran, derrière la carte ===== */
+#etoiles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none; /* les clics passent à travers */
+  display: block;
+}
+#image{
+  width: 12vw;
+  height: 10vw;
+
+}
+
+/* ===== Carte principale ===== */
+.carte {
+  position: relative;
+  z-index: 1;
+  width: 800px;
+  max-width: 95vw;
+  height: 480px;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(106, 76, 200, .2);
+}
+
+/* ===== Les 2 panneaux (formulaire + bienvenue) ===== */
+.panneau {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform .6s ease;
+}
+
+.panneau-formulaire {
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 32px;
+}
+
+.panneau-bienvenue {
+  left: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: linear-gradient(135deg, rgba(26, 117, 102, .85), rgba(78, 58, 158, .85));
+  color: #e8fff7;
+}
+
+/* Mode inscription : les 2 panneaux échangent de côté */
+.carte.mode-inscription .panneau-formulaire { transform: translateX(100%); }
+.carte.mode-inscription .panneau-bienvenue { transform: translateX(-100%); }
+
+/* ===== Formulaires : un seul visible à la fois ===== */
+.formulaire {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  gap: 8px;
+}
+.formulaire.actif {
+  display: flex;
+  animation: apparition .5s ease;
+}
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.formulaire h1 { font-size: 22px; color: var(--menthe); }
+.sous-titre { font-size: 13px; color: #9fb3c8; margin-bottom: 4px; }
+
+.champ { display: flex; flex-direction: column; gap: 4px; }
+.champ label { font-size: 13px; color: var(--lavande); }
+
+input:not([type="checkbox"]) {
+  padding: 9px 12px;
+  border: 1px solid rgba(184, 196, 255, .3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  outline: none;
+}
+input:not([type="checkbox"]):focus { border-color: var(--menthe); }
+input::placeholder { color: #7f93a8; }
+
+/* Ligne "se souvenir de moi" + mot de passe oublié */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+.case { display: flex; align-items: center; gap: 6px; color: var(--lavande); }
+.options a { color: var(--menthe); text-decoration: none; }
+.options a:hover { text-decoration: underline; }
+
+/* Messages d'erreur / de succès */
+.erreur { color: #ff8a8a; font-size: 13px; min-height: 16px; }
+.erreur.succes { color: var(--menthe); }
+.erreur a { color: var(--menthe); }
+
+/* ===== Boutons ===== */
+.bouton-principal {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(90deg, var(--teal), var(--violet));
+}
+.bouton-principal:hover { filter: brightness(1.08); }
+
+.bouton-fantome {
+  padding: 9px 22px;
+  border: 1px solid rgba(232, 255, 247, .45);
+  border-radius: 8px;
+  background: transparent;
+  color: #e8fff7;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bouton-fantome:hover { background: rgba(255, 255, 255, .12); }
+
+/* ===== Texte du panneau de bienvenue ===== */
+.texte-bienvenue {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+.texte-bienvenue.actif {
+  display: flex;
+  animation: apparition .5s ease;
+}
+.texte-bienvenue h2 { font-size: 24px; }
+.texte-bienvenue p { font-size: 14px; line-height: 1.5; }
+
+/* ===== Mobile : les panneaux s'empilent ===== */
+@media (max-width: 700px) {
+  body { overflow: auto; padding: 20px 0; }
+  .carte { height: auto; display: flex; flex-direction: column; }
+  .panneau { position: static; width: 100%; transform: none !important; }
+  .panneau-formulaire { padding: 28px 24px; }
+  .panneau-bienvenue { padding: 24px; }
+}
+
+/* Bouton grisé pendant l'envoi */
+.bouton-principal:disabled { opacity: .6; cursor: wait; }
+
+/* ===== Oeil afficher / masquer le mot de passe (ajouté par login.js) ===== */
+.champ-mdp { position: relative; width: 100%; }
+.champ-mdp input { width: 100%; padding-right: 42px; } /* place pour l'icône */
+.bouton-oeil {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--lavande);
+  opacity: .6;
+  transition: color .2s, opacity .2s;
+}
+.bouton-oeil:hover { color: var(--menthe); opacity: 1; }

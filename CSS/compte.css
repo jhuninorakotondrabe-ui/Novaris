@@ -1,0 +1,103 @@
+/* Reset de base */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, sans-serif;
+  color: #e8e6ff;
+  /* Fond teal sombre avec quelques "étoiles" */
+  background:
+    radial-gradient(2px 2px at 20% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 70% 20%, #cfd3ff, transparent),
+    radial-gradient(2px 2px at 85% 75%, #fff, transparent),
+    radial-gradient(1px 1px at 35% 80%, #cfd3ff, transparent),
+    linear-gradient(160deg, #08242b, #0d1b2a 60%, #1a1238);
+}
+
+/* Carte semi-transparente */
+.carte {
+  width: 92%;
+  max-width: 420px;
+  padding: 30px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(160, 140, 255, 0.3);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+}
+
+h1 {
+  margin-bottom: 20px;
+  text-align: center;
+  color: #7fffd4; /* vert menthe */
+}
+
+/* Lignes d'infos */
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.ligne span { color: #a9a6d6; }
+.ligne strong { word-break: break-all; text-align: right; }
+
+/* Formulaire */
+label { display: block; margin: 14px 0 6px; color: #a9a6d6; font-size: 14px; }
+
+input {
+  width: 100%;
+  padding: 10px 12px;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(160, 140, 255, 0.4);
+  border-radius: 8px;
+  outline: none;
+}
+input:focus { border-color: #7fffd4; }
+
+/* Boutons */
+.btn {
+  margin-top: 20px;
+  padding: 10px 18px;
+  color: #fff;
+  font-size: 15px;
+  background: linear-gradient(90deg, #7c5cff, #3ddc97);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn:hover { opacity: 0.85; }
+.btn:disabled { opacity: 0.5; cursor: wait; }
+.btn.secondaire { background: rgba(255, 255, 255, 0.12); }
+.boutons { display: flex; gap: 10px; }
+
+/* Messages */
+.alerte { margin-bottom: 15px; padding: 10px; border-radius: 8px; font-size: 14px; text-align: center; }
+.alerte.ok { background: rgba(61, 220, 151, 0.2); color: #7fffd4; }
+.alerte.ko { background: rgba(255, 90, 120, 0.2); color: #ff9db0; }
+
+/* Section "que pense Novaris de moi" */
+.pensee { margin-top: 20px; text-align: center; }
+
+#texte-pensee {
+  margin-top: 15px;
+  padding: 14px;
+  text-align: left;
+  line-height: 1.5;
+  background: rgba(124, 92, 255, 0.15);
+  border: 1px solid rgba(160, 140, 255, 0.3);
+  border-radius: 10px;
+}
+
+/* Liens du bas */
+.bas { display: flex; justify-content: space-between; margin-top: 25px; }
+.lien { color: #a9a6d6; text-decoration: none; font-size: 14px; }
+.lien:hover { color: #fff; }
+.lien.deco { color: #ff9db0; }
+
+/* Utilitaire pour cacher un élément */
+.cache { display: none; }

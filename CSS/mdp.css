@@ -1,0 +1,59 @@
+/* Thème Novaris : fond bleu-teal, menthe et violet, étoiles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    font-family: system-ui, sans-serif;
+    color: #e6e9ff;
+    background:
+        radial-gradient(1px 1px at 20px 30px, #fff, transparent) 0 0 / 130px 130px,
+        radial-gradient(1px 1px at 90px 80px, #c5caff, transparent) 0 0 / 190px 190px,
+        #0b1f2a;
+}
+
+/* Carte semi-transparente */
+.carte {
+    width: 100%;
+    max-width: 360px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+    background: rgba(14, 36, 48, 0.8);
+    border: 1px solid rgba(197, 202, 255, 0.2);
+    border-radius: 18px;
+    backdrop-filter: blur(8px);
+}
+
+.carte img { width: 64px; margin: 0 auto; }
+h1 { font-size: 1.3rem; }
+form { display: flex; flex-direction: column; gap: 8px; text-align: left; }
+
+input {
+    padding: 11px;
+    font-size: 1rem;
+    color: inherit;
+    background: #102b38;
+    border: 1px solid #2d5566;
+    border-radius: 8px;
+}
+
+input:focus-visible { outline: 2px solid #6ee7b7; }
+
+button {
+    margin-top: 8px;
+    padding: 12px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(90deg, #1f8a6a, #6d4bc4);
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+a { color: #6ee7b7; }
+.info { color: #c5caff; }
